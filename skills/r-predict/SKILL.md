@@ -2,7 +2,7 @@
 name: r-predict
 description: "Research arc, phase /r.predict. Forecast the outcome and the expected epistemic gain; prune low-gain or confounded arms before spending a run. Gate: GATE C worth-running. Trigger on /r.predict, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   arc: "research"
   gate: "GATE C worth-running"
   constitution: "VII"

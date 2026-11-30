@@ -98,3 +98,23 @@ def test_deferred_hypothesis_is_blocked(tmp_path):
     (h / "P-X parked.md").write_text("---\nrecord_kind: hypothesis\nhypothesis_id: P-X\nverdict: inconclusive\ntrack: deferred\nvalid_until: '2026-11-30'\n---\nbody\n", encoding="utf-8")
     e = s.scan(str(h), str(m))
     assert e["P-X"]["status"] == "BLOCKED"
+
+def test_ledger_refuses_bad_rows(tmp_path):
+    led = tmp_path / "e.tsv"
+    led.write_text("id\tkind\tpointer\tlocator\texpect\tclaim\tused_by\nE1\tRUN\tabc\t5\tx\tc\tH\n", encoding="utf-8")
+    import subprocess
+    def ap(**kw):
+        flat = []
+        for k, v in kw.items():
+            flat += ["--" + k.replace("_", "-"), v]
+        return subprocess.run([sys.executable, str(SCRIPTS / "r_ledger.py"), "append", str(led), *flat], capture_output=True, text=True)
+    # REF is not a known kind -> refused
+    r = ap(id="E2", kind="REF", pointer="github.com/x", locator="README", expect="y", claim="c", used_by="H")
+    assert r.returncode == 2 and "kind" in r.stderr
+    # CODE with a non-numeric locator -> refused (the exact incident)
+    r = ap(id="E3", kind="CODE", pointer="abc123:path.ts", locator="loop-exit", expect="y", claim="c", used_by="H")
+    assert r.returncode == 2 and "integer line number" in r.stderr
+    # a clean RUN row -> appended
+    r = ap(id="E4", kind="RUN", pointer="runid", locator="988", expect="COMPLETE", claim="c", used_by="H")
+    assert r.returncode == 0
+    assert "E4" in led.read_text()

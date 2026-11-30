@@ -2,7 +2,7 @@
 name: r-litreview
 description: "Publication arc, phase /r.litreview. Search Semantic Scholar per section, prioritize P0 (must-have) vs P1, emit references.bib and citation_map.json. Gate: GATE citation-integrity. Trigger on /r.litreview, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   arc: "publication"
   gate: "GATE citation-integrity"
   constitution: "VIII"

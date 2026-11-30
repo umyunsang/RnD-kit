@@ -4,6 +4,7 @@
   rnd observe          derive the frontier from the Obsidian wiki graph (r_state)
   rnd check ...        run the analyze+run gate on a node (r_gate)
   rnd citation ...     Reference-F1 citation-integrity gate (r_citation_f1)
+  rnd ledger ...       schema-validating evidence-ledger validate/append (r_ledger)
   rnd doctor           verify every dependency is installed
   rnd where            print the bundled constitution/workflow/templates paths
   rnd version
@@ -37,6 +38,9 @@ def cmd_check(a):
 
 def cmd_citation(a):
     return _run_script("r_citation_f1.py", a._extras)
+
+def cmd_ledger(a):
+    return _run_script("r_ledger.py", a._extras)
 
 def cmd_where(a):
     root = bootstrap.assets_root()
@@ -82,6 +86,7 @@ def main(argv=None):
         ("observe", cmd_observe, "derive the frontier from the wiki graph (extra args pass through to r_state.py)"),
         ("check", cmd_check, "run the analyze+run gate on a node (extra args pass through to r_gate.py)"),
         ("citation", cmd_citation, "Reference-F1 citation-integrity gate (extra args pass through to r_citation_f1.py)"),
+        ("ledger", cmd_ledger, "schema-validating ledger validate/append (extra args pass through to r_ledger.py)"),
     ]:
         sp = sub.add_parser(name, help=helptxt)
         sp.set_defaults(func=fn)

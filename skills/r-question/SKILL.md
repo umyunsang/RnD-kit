@@ -2,7 +2,7 @@
 name: r-question
 description: "Research arc, phase /r.question. Frame a falsifiable question from the objective. Gate: none. Trigger on /r.question, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   arc: "research"
   gate: "none"
   constitution: "III"

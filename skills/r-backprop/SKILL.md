@@ -2,7 +2,7 @@
 name: r-backprop
 description: "Research arc, phase /r.backprop. Distill ONE reusable insight upward (parent direction, global priors or skills); update the belief and exploration state. Gate: none. Trigger on /r.backprop, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   arc: "research"
   gate: "none"
   constitution: "VI"

@@ -1,0 +1,17 @@
+# RnD-kit configuration — the adapter boundary. Edit this to move to another field
+# or stack; the field-independent core (rnd_kit.core) never changes.
+[state]
+adapter = "obsidian"          # the research-state store
+base = ""                     # project folder; or set RND_WIKI_BASE
+hyp_subdir = "가설"            # folder of hypothesis notes
+mirror_subdir = "실험/ORX"     # folder of experiment mirror notes
+hyp_folder_token = "가설"      # the link path token for a hypothesis
+
+[citation]
+scheme = "arxiv"              # arxiv | doi | pmid  (ML->arxiv, biomed->pmid, most journals->doi)
+
+[execution]
+adapter = "orx"               # the experiment tree / run engine
+
+[vocab]
+path = ""                     # the vocabulary registry note (record_kinds + relations)

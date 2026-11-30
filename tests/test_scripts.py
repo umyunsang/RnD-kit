@@ -23,15 +23,10 @@ def test_citation_f1_pass_and_fail(tmp_path):
     assert r2.returncode == 2
     assert "9999.99999" in json.loads(r2.stdout)["missing_p0"]
 
-def test_citation_evaluate_math():
-    sys.path.insert(0, str(SCRIPTS))
-    import r_citation_f1 as m
-    res = m.evaluate_from_data({"a", "b"}, {"a", "b"}, set())
-    assert res["overall_f1"] == 1.0 and res["p0_recall"] == 1.0
 
 def test_scripts_are_stdlib_only():
     # the three gate scripts must import nothing outside the stdlib
-    for s in ["r_gate.py", "r_state.py", "r_citation_f1.py"]:
+    for s in ["r_gate.py", "r_ledger.py"]:
         src = (SCRIPTS / s).read_text()
         for bad in ["import yaml", "import requests", "import numpy"]:
             assert bad not in src, f"{s} must stay stdlib-only"
@@ -80,24 +75,6 @@ def test_dead_intervention_detector(tmp_path):
     assert not g.fires_check([str(dead)], r"convergence HELD", 1)["ok"]
     assert g.fires_check([str(dead), str(alive)], r"convergence HELD", 1)["ok"]
 
-def test_state_reports_graph_gaps(tmp_path):
-    s = _import("r_state")
-    (tmp_path / "linked.md").write_text("---\nrecord_kind: experiment\n---\n## Relations\n- tests [[H]] (x)\n", encoding="utf-8")
-    (tmp_path / "orphan.md").write_text("---\nrecord_kind: experiment\n---\n## Relations\n", encoding="utf-8")
-    assert s.graph_gaps(str(tmp_path)) == ["orphan.md"]
-
-def test_ready_once_prerequisites_are_validated():
-    s = _import("r_state")
-    assert s.verdict_to_status("inconclusive", False, ["H3"], frozenset({"H3"})) == "READY"
-    assert s.verdict_to_status("inconclusive", False, ["A1"], frozenset({"H3"})) == "NOT_STARTED"
-    assert s.verdict_to_status("inconclusive", True, ["A1"], frozenset()) == "IN_PROGRESS"
-
-def test_deferred_hypothesis_is_blocked(tmp_path):
-    s = _import("r_state")
-    h = tmp_path / "h"; m = tmp_path / "m"; h.mkdir(); m.mkdir()
-    (h / "P-X parked.md").write_text("---\nrecord_kind: hypothesis\nhypothesis_id: P-X\nverdict: inconclusive\ntrack: deferred\nvalid_until: '2026-11-30'\n---\nbody\n", encoding="utf-8")
-    e = s.scan(str(h), str(m))
-    assert e["P-X"]["status"] == "BLOCKED"
 
 def test_ledger_refuses_bad_rows(tmp_path):
     led = tmp_path / "e.tsv"

@@ -2,7 +2,7 @@
 name: r-observe
 description: "Research arc, phase /r.observe. Re-ground on a new session: read the wiki pipeline graph and pick the open frontier, not the chat history. Gate: none. Trigger on /r.observe, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   arc: "research"
   gate: "none"
   constitution: "Arbor E159"
@@ -19,7 +19,7 @@ Re-ground on a new session: read the wiki pipeline graph and pick the open front
 the updated frontier (READY/IN_PROGRESS hypotheses).
 
 ## Binding (how, on OpenResearch + the Obsidian wiki)
-scripts/r_state.py derives the status machine (READY/IN_PROGRESS/VALIDATED/FAILED/BLOCKED) from the Obsidian graph; use orx exp status for live numbers. It also reports `gaps` — experiments that `tests` no hypothesis — close them before planning.
+`rnd observe` (field-independent core + the configured state adapter in rnd.toml) derives the status machine (READY/IN_PROGRESS/VALIDATED/FAILED/BLOCKED) from the Obsidian graph; use orx exp status for live numbers. It also reports `gaps` — experiments that `tests` no hypothesis — close them before planning.
 
 ## Rule
 A phase may not start until the previous gate passes; the gate is the rigor. Leave
@@ -30,4 +30,4 @@ the copies bundled with the CLI (`rnd where` prints their paths). Templates live
 beside them (`.rnd-kit/templates/` or `rnd where`).
 
 ## Script
-`r_state.py` (bundled, stdlib-only; the same verified gate used across the kit). Run it and read its JSON; do not narrate a pass you did not compute.
+Run it through the CLI: `rnd observe` (field-independent core + swappable adapters, configured in `.rnd-kit/rnd.toml`). Read its JSON; do not narrate a pass you did not compute.

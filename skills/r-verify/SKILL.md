@@ -2,7 +2,7 @@
 name: r-verify
 description: "Research arc, phase /r.verify. Judge against the FROZEN rule only; classify supported/refuted/inconclusive/gray-band; guard the four discovery errors. Delegate the verdict to a model that did not run the experiment. Gate: none. Trigger on /r.verify, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   arc: "research"
   gate: "none"
   constitution: "VI, VIII"
@@ -30,4 +30,4 @@ the copies bundled with the CLI (`rnd where` prints their paths). Templates live
 beside them (`.rnd-kit/templates/` or `rnd where`).
 
 ## Script
-`r_citation_f1.py` (bundled, stdlib-only; the same verified gate used across the kit). Run it and read its JSON; do not narrate a pass you did not compute.
+Run it through the CLI: `rnd citation` (field-independent core + swappable adapters, configured in `.rnd-kit/rnd.toml`). Read its JSON; do not narrate a pass you did not compute.

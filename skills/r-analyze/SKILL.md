@@ -2,7 +2,7 @@
 name: r-analyze
 description: "Research arc, phase /r.analyze. Cross-artifact audit: the spec frozen rule equals the brief decided, the mirror tests the hypothesis (graph gap 0), the control arm is present, no post-hoc drift. Gate: GATE D consistent. Trigger on /r.analyze, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
   arc: "research"
   gate: "GATE D consistent"
   constitution: "II, III, IX"
@@ -30,4 +30,4 @@ the copies bundled with the CLI (`rnd where` prints their paths). Templates live
 beside them (`.rnd-kit/templates/` or `rnd where`).
 
 ## Script
-`r_gate.py` (bundled, stdlib-only; the same verified gate used across the kit). Run it and read its JSON; do not narrate a pass you did not compute.
+Run it through the CLI: `rnd check` (field-independent core + swappable adapters, configured in `.rnd-kit/rnd.toml`). Read its JSON; do not narrate a pass you did not compute.

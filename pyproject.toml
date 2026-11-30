@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rnd-kit"
-version = "0.1.3"
+version = "0.2.0"
 description = "RnD-kit: a spec-driven, phase-gated toolkit for autonomous long-horizon R&D on OpenResearch + an Obsidian LLM wiki. Hypothesis-first gates, independent verification, failure memory, and a measurable publication arc."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -42,3 +42,4 @@ packages = ["src/rnd_kit"]
 "templates" = "rnd_kit/assets/templates"
 "scripts" = "rnd_kit/assets/scripts"
 ".claude-plugin" = "rnd_kit/assets/.claude-plugin"
+"rnd.toml" = "rnd_kit/assets/rnd.toml"

@@ -87,12 +87,19 @@ def normalize_and_promote(entries):
     return promoted
 
 def main():
-    ap = argparse.ArgumentParser()
-    base = "/root/Vaults/autonomous-research-wiki/wiki/지식/OpenResearch/SmartX"
-    ap.add_argument("--hyp-dir", default=base + "/가설")
-    ap.add_argument("--mirror-dir", default=base + "/실험/ORX")
+    ap = argparse.ArgumentParser(
+        description="Derive the research frontier from an Obsidian wiki. "
+                    "Set RND_WIKI_BASE (the project folder holding 가설/ and 실험/ORX/) "
+                    "or pass --hyp-dir/--mirror-dir.")
+    base = os.environ.get("RND_WIKI_BASE")
+    ap.add_argument("--hyp-dir", default=None, help="dir of hypothesis notes (default: $RND_WIKI_BASE/가설)")
+    ap.add_argument("--mirror-dir", default=None, help="dir of experiment mirrors (default: $RND_WIKI_BASE/실험/ORX)")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
+    a.hyp_dir = a.hyp_dir or (base + "/가설" if base else None)
+    a.mirror_dir = a.mirror_dir or (base + "/실험/ORX" if base else None)
+    if not a.hyp_dir or not a.mirror_dir:
+        sys.exit("set RND_WIKI_BASE or pass --hyp-dir and --mirror-dir")
     entries = scan(a.hyp_dir, a.mirror_dir)
     promoted = normalize_and_promote(entries)
     frontier = sorted(h for h, e in entries.items() if e["status"] in ACTIVE)

@@ -13,6 +13,7 @@ DEFAULT = {
     "citation": {"scheme": "arxiv"},
     "execution": {"adapter": "orx"},
     "vocab": {"path": ""},
+    "reference": {"adapter": "none", "register_cmd": "", "id_pattern": r"^[\w./:-]+$"},
 }
 
 def load(path="rnd.toml"):
@@ -39,6 +40,10 @@ def state_adapter(cfg):
 def citation_adapter(cfg):
     from .adapters.citation import get
     return get(cfg["citation"]["scheme"])
+
+def reference_adapter(cfg):
+    from .adapters.reference import build
+    return build(cfg)
 
 def execution_adapter(cfg):
     from .adapters.execution_orx import OrxExecution

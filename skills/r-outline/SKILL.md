@@ -2,7 +2,7 @@
 name: r-outline
 description: "Publication arc, phase /r.outline. Turn the materials (idea plus experimental log) into a structured outline. Gate: none. Trigger on /r.outline, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "publication"
   gate: "none"
   constitution: "III"

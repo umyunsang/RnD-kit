@@ -2,7 +2,7 @@
 name: r-reflect
 description: "Research arc, phase /r.reflect. Turn a refuted, failed or inconclusive run into a STRUCTURED lesson (symptom, root cause, class, recovery route) stored in the graph, so later predict/specify condition on failures. Gate: none. Trigger on /r.reflect, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "research"
   gate: "none"
   constitution: "VI"

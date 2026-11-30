@@ -9,6 +9,7 @@ rnd.toml  ──selects──►  adapters/                         core/       
   [state]  obsidian ─────► adapters/obsidian.py  ─records─► core/status.py   status machine + frontier + gaps
   [citation] arxiv|doi|pmid ─► adapters/citation.py ─ids──► core/citation.py Reference-F1 (p0_recall gate)
   [execution] orx ────────► adapters/execution_orx.py ───► core/diagnose.py  keep/fail decision
+  [reference] zotero ─────► adapters/reference.py  (register cited evidence: Zotero/BibTeX)
   [vocab]  <registry note> ───────────────────────────────► core/gates.py    artifact/vocab/fires/reflection
                                                             core/ledger.py    evidence-row schema
 ```

@@ -70,3 +70,13 @@ def test_obsidian_adapter_english_folders(tmp_path):
     hyps = {h["id"]: h for h in st.hypotheses()}
     assert hyps["H1"]["verdict"] == "supported" and hyps["H1"]["ran"] is True
     assert st.experiments()[0]["tests"] is True
+
+
+def test_reference_adapter_swaps_and_validates():
+    from rnd_kit.adapters import reference as ref
+    assert ref.build({}).scheme == "none"                       # default off
+    pat = r"^\d{4}\.\d{4,6}$"
+    cmd = ref.build({"reference": {"adapter": "command", "register_cmd": "echo {ids}", "id_pattern": pat}})
+    r = cmd.register(["2611.35039", "not-an-id"])               # validate before running
+    assert r["submitted"] == ["2611.35039"]
+    assert r["rejected"] == ["not-an-id"] and r["ok"]

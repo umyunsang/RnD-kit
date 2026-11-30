@@ -2,7 +2,7 @@
 name: r-observe
 description: "Research arc, phase /r.observe. Re-ground on a new session: read the wiki pipeline graph and pick the open frontier, not the chat history. Gate: none. Trigger on /r.observe, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "research"
   gate: "none"
   constitution: "Arbor E159"

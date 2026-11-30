@@ -2,7 +2,7 @@
 name: r-clarify
 description: "Research arc, phase /r.clarify. De-risk: metric unambiguous, regime feasible via smoke, leakage guarded, competing explanation separable. Gate: GATE B feasible-and-clean. Trigger on /r.clarify, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "research"
   gate: "GATE B feasible-and-clean"
   constitution: "II, 4/7/8"

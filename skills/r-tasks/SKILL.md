@@ -2,7 +2,7 @@
 name: r-tasks
 description: "Research arc, phase /r.tasks. Break into tasks: create the node, implement the change, add instrumentation, write the pre-registered brief, unit tests. Gate: none. Trigger on /r.tasks, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "research"
   gate: "none"
   constitution: "II, III"

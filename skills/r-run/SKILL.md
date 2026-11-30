@@ -2,7 +2,7 @@
 name: r-run
 description: "Research arc, phase /r.run. Smoke run (not data) then fix defects as classified patches, then launch the gated run. Gate: GATE E harness-healthy. Trigger on /r.run, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "research"
   gate: "GATE E harness-healthy"
   constitution: "6/8/9"

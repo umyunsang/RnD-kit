@@ -2,7 +2,7 @@
 name: r-verify
 description: "Research arc, phase /r.verify. Judge against the FROZEN rule only; classify supported/refuted/inconclusive/gray-band; guard the four discovery errors. Delegate the verdict to a model that did not run the experiment. Gate: none. Trigger on /r.verify, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "research"
   gate: "none"
   constitution: "VI, VIII"

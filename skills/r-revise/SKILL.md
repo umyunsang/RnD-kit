@@ -2,7 +2,7 @@
 name: r-revise
 description: "Publication arc, phase /r.revise. Apply the review; in re-review mode, check whether the revision addresses each comment. Gate: none. Trigger on /r.revise, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "publication"
   gate: "none"
   constitution: "II"

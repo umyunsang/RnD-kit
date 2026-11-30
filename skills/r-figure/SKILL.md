@@ -2,7 +2,7 @@
 name: r-figure
 description: "Publication arc, phase /r.figure. Produce source-grounded editable figures (facts plus provenance), scored by SciFig-Eval. Gate: GATE SciFig-Eval. Trigger on /r.figure, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "publication"
   gate: "GATE SciFig-Eval"
   constitution: "VIII"

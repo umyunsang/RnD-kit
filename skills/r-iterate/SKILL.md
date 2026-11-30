@@ -2,7 +2,7 @@
 name: r-iterate
 description: "Research arc, phase /r.iterate. Decide the next move: refine (method fix to a child), descend (promote a winner), branch (a new sibling), or stop (record why). Gate: none. Trigger on /r.iterate, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "research"
   gate: "none"
   constitution: "IV"

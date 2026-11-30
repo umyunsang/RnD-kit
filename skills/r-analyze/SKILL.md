@@ -2,7 +2,7 @@
 name: r-analyze
 description: "Research arc, phase /r.analyze. Cross-artifact audit: the spec frozen rule equals the brief decided, the mirror tests the hypothesis (graph gap 0), the control arm is present, no post-hoc drift. Gate: GATE D consistent. Trigger on /r.analyze, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "research"
   gate: "GATE D consistent"
   constitution: "II, III, IX"

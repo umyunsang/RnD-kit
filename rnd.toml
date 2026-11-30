@@ -15,3 +15,11 @@ adapter = "orx"               # the experiment tree / run engine
 
 [vocab]
 path = ""                     # the vocabulary registry note (record_kinds + relations)
+
+[reference]
+# Register cited evidence into a reference manager so a citation becomes a durable
+# node, not a dangling link. "command" runs an idempotent registrar ({ids} is
+# substituted); "none" disables it. SmartX points this at the Zotero lit_capture
+# pipeline (arXiv ids). A LaTeX project would point register_cmd at a BibTeX writer.
+adapter = "none"              # none | command
+register_cmd = ""             # e.g. cd <scripts> && python3 lit_capture.py --ids {ids} --apply

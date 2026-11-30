@@ -2,7 +2,7 @@
 name: r-finalize
 description: "Publication arc, phase /r.finalize. Run the blocking integrity checklist before and after review, then build the submission PDF. Gate: GATE integrity-2.5/4.5. Trigger on /r.finalize, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "publication"
   gate: "GATE integrity-2.5/4.5"
   constitution: "all"

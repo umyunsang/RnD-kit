@@ -52,6 +52,12 @@ def cmd_citation(a):
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0 if res["passed_integrity"] else 2
 
+def cmd_register(a):
+    cfg = config.load(a.config); ref = config.reference_adapter(cfg)
+    res = ref.register(a.ids, cfg.get("citation", {}).get("id_pattern"))
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+    return 0 if res.get("ok", res.get("adapter") == "none") else 2
+
 def cmd_check(a):
     return _run_script("r_gate.py", a._extras)
 
@@ -94,6 +100,7 @@ def main(argv=None):
     pc = sub.add_parser("citation")
     pc.add_argument("--hyp-id", required=True); pc.add_argument("--ledger"); pc.add_argument("--note"); pc.add_argument("--gold", required=True)
     pc.set_defaults(func=cmd_citation)
+    pr = sub.add_parser("register"); pr.add_argument("--ids", nargs="+", required=True); pr.set_defaults(func=cmd_register)
     for name, fn in (("check", cmd_check), ("ledger", cmd_ledger)):
         sp = sub.add_parser(name); sp.set_defaults(func=fn)
     sub.add_parser("where").set_defaults(func=cmd_where)

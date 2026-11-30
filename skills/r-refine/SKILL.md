@@ -2,7 +2,7 @@
 name: r-refine
 description: "Publication arc, phase /r.refine. Content reflection and refinement pass, on a SEPARATE model from the writer. Gate: none. Trigger on /r.refine, and when the workflow reaches this phase."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   arc: "publication"
   gate: "none"
   constitution: "VI"

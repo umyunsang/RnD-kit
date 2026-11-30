@@ -39,7 +39,9 @@ def parse_frontmatter(text):
             cur = k if v == '' else None
     return data, body
 
-def verdict_to_status(verdict, ran, prereqs):
+def verdict_to_status(verdict, ran, prereqs, validated=frozenset()):
+    """YouRA semantics: a hypothesis is READY once every prerequisite is VALIDATED,
+    not merely when it has none (fixed after the first real /r.observe)."""
     v = (verdict or "").lower()
     if v == "supported":
         return "VALIDATED"
@@ -48,7 +50,7 @@ def verdict_to_status(verdict, ran, prereqs):
     # inconclusive / gray-band / unset
     if ran:
         return "IN_PROGRESS"
-    return "READY" if not prereqs else "NOT_STARTED"
+    return "READY" if all(p in validated for p in prereqs) else "NOT_STARTED"
 
 def scan(hyp_dir, mirror_dir):
     # map hypothesis-id -> set of mirrors that test it and whether any ran
@@ -68,13 +70,17 @@ def scan(hyp_dir, mirror_dir):
             continue
         hid = fm.get("hypothesis_id") or os.path.splitext(os.path.basename(hp))[0].split()[0]
         prereqs = re.findall(r'builds_on\s*\[\[[^\]]*?/가설/\s*([A-Z0-9\-]+)', body)
-        ran = hid in ran_ids
-        status = verdict_to_status(fm.get("verdict"), ran, prereqs)
-        if status not in KNOWN:
-            status = "READY" if not prereqs else "NOT_STARTED"
-        entries[hid] = {"status": status, "verdict": fm.get("verdict") or "unset",
-                        "prerequisites": prereqs, "ran": ran,
-                        "title": os.path.basename(hp)}
+        deferred = (str(fm.get("track") or "") == "deferred"
+                    or str(fm.get("status") or "") in ("deferred", "archived", "superseded"))
+        entries[hid] = {"verdict": fm.get("verdict") or "unset", "prerequisites": prereqs,
+                        "ran": hid in ran_ids, "deferred": deferred, "title": os.path.basename(hp)}
+    # second pass: readiness depends on the prerequisites' own verdicts
+    validated = frozenset(h for h, e in entries.items() if str(e["verdict"]).lower() == "supported")
+    for hid, e in entries.items():
+        # a deferred / archived / superseded hypothesis is parked: BLOCKED, never on the frontier
+        st = "BLOCKED" if e["deferred"] and str(e["verdict"]).lower() not in ("supported", "refuted") \
+            else verdict_to_status(e["verdict"], e["ran"], e["prerequisites"], validated)
+        e["status"] = st if st in KNOWN else "NOT_STARTED"
     return entries
 
 def graph_gaps(mirror_dir):

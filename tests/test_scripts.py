@@ -85,3 +85,16 @@ def test_state_reports_graph_gaps(tmp_path):
     (tmp_path / "linked.md").write_text("---\nrecord_kind: experiment\n---\n## Relations\n- tests [[H]] (x)\n", encoding="utf-8")
     (tmp_path / "orphan.md").write_text("---\nrecord_kind: experiment\n---\n## Relations\n", encoding="utf-8")
     assert s.graph_gaps(str(tmp_path)) == ["orphan.md"]
+
+def test_ready_once_prerequisites_are_validated():
+    s = _import("r_state")
+    assert s.verdict_to_status("inconclusive", False, ["H3"], frozenset({"H3"})) == "READY"
+    assert s.verdict_to_status("inconclusive", False, ["A1"], frozenset({"H3"})) == "NOT_STARTED"
+    assert s.verdict_to_status("inconclusive", True, ["A1"], frozenset()) == "IN_PROGRESS"
+
+def test_deferred_hypothesis_is_blocked(tmp_path):
+    s = _import("r_state")
+    h = tmp_path / "h"; m = tmp_path / "m"; h.mkdir(); m.mkdir()
+    (h / "P-X parked.md").write_text("---\nrecord_kind: hypothesis\nhypothesis_id: P-X\nverdict: inconclusive\ntrack: deferred\nvalid_until: '2026-11-30'\n---\nbody\n", encoding="utf-8")
+    e = s.scan(str(h), str(m))
+    assert e["P-X"]["status"] == "BLOCKED"

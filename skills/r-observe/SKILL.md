@@ -2,7 +2,7 @@
 name: r-observe
 description: "Research arc, phase /r.observe. Re-ground on a new session: read the wiki pipeline graph and pick the open frontier, not the chat history. Gate: none. Trigger on /r.observe, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   arc: "research"
   gate: "none"
   constitution: "Arbor E159"
@@ -19,7 +19,7 @@ Re-ground on a new session: read the wiki pipeline graph and pick the open front
 the updated frontier (READY/IN_PROGRESS hypotheses).
 
 ## Binding (how, on OpenResearch + the Obsidian wiki)
-scripts/r_state.py derives the status machine (READY/IN_PROGRESS/VALIDATED/FAILED/BLOCKED) from the Obsidian graph; use orx exp status for live numbers.
+scripts/r_state.py derives the status machine (READY/IN_PROGRESS/VALIDATED/FAILED/BLOCKED) from the Obsidian graph; use orx exp status for live numbers. It also reports `gaps` — experiments that `tests` no hypothesis — close them before planning.
 
 ## Rule
 A phase may not start until the previous gate passes; the gate is the rigor. Leave

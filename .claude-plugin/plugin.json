@@ -1,6 +1,6 @@
 {
   "name": "rnd-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Spec-driven, phase-gated autonomous R&D: hypothesis-first gates, independent verification, failure memory, and a measurable publication arc (citation Reference-F1, SciFig-Eval), on OpenResearch + an Obsidian LLM wiki.",
   "author": { "name": "OpenResearch" },
   "homepage": "https://github.com/umyunsang/RnD-kit",

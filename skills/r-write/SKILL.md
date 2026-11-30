@@ -2,7 +2,7 @@
 name: r-write
 description: "Publication arc, phase /r.write. Write sections grounded in the citation_map and the figure info. Gate: none. Trigger on /r.write, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   arc: "publication"
   gate: "none"
   constitution: "II"

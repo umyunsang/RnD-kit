@@ -77,6 +77,18 @@ def scan(hyp_dir, mirror_dir):
                         "title": os.path.basename(hp)}
     return entries
 
+def graph_gaps(mirror_dir):
+    """Experiments that `tests` no hypothesis (the pipeline-graph gap). Learned: three
+    S2 mirrors silently lost their links and no session noticed."""
+    gaps = []
+    for mp in sorted(glob.glob(os.path.join(mirror_dir, "*.md"))):
+        mfm, mbody = parse_frontmatter(open(mp, encoding='utf-8', errors='ignore').read())
+        if mfm.get("record_kind") != "experiment":
+            continue
+        if not re.search(r'^\s*-\s+tests\s+\[\[', mbody, re.M):
+            gaps.append(os.path.basename(mp))
+    return gaps
+
 def normalize_and_promote(entries):
     statuses = {e["status"] for e in entries.values()}
     promoted = []
@@ -104,6 +116,7 @@ def main():
     promoted = normalize_and_promote(entries)
     frontier = sorted(h for h, e in entries.items() if e["status"] in ACTIVE)
     state = {"hypotheses": entries, "frontier": frontier, "promoted": promoted,
+             "gaps": graph_gaps(a.mirror_dir),
              "counts": {s: sum(1 for e in entries.values() if e["status"] == s)
                         for s in sorted(KNOWN) if any(e["status"] == s for e in entries.values())}}
     if a.out:

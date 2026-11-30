@@ -35,3 +35,53 @@ def test_scripts_are_stdlib_only():
         src = (SCRIPTS / s).read_text()
         for bad in ["import yaml", "import requests", "import numpy"]:
             assert bad not in src, f"{s} must stay stdlib-only"
+
+# ---- v0.1.2: checks learned from failures ----
+def _import(name):
+    sys.path.insert(0, str(SCRIPTS))
+    return __import__(name)
+
+VOCAB = """---
+record_kinds:
+  hypothesis: hypothesis
+  experiment: experiment
+  decision: decision
+ignored_record_kinds:
+- operating_rule
+relations:
+  tests:
+    class: test
+  addresses:
+    class: address
+vocabulary_version: 1
+---
+"""
+
+def test_vocab_rejects_unregistered_kind_and_relation(tmp_path):
+    g = _import("r_gate")
+    reg = tmp_path / "vocab.md"; reg.write_text(VOCAB, encoding="utf-8")
+    v = g.load_vocab(str(reg))
+    assert v["kinds"] == {"hypothesis", "experiment", "decision"} and "tests" in v["relations"]
+    bad = tmp_path / "bad.md"
+    bad.write_text("---\nrecord_kind: governance\n---\n## Relations\n- establishes_baseline_for [[X]] (old)\n", encoding="utf-8")
+    fm, body = g.parse_frontmatter(bad.read_text(encoding="utf-8"))
+    res = {c["field"]: c for c in g.vocab_checks(v, str(bad), fm, body)}
+    assert not res["record_kind_registered"]["ok"]
+    assert res["relations_registered"]["unregistered"] == ["establishes_baseline_for"]
+    good = tmp_path / "good.md"
+    good.write_text("---\nrecord_kind: operating_rule\n---\n## Relations\n- addresses [[Q]] (q)\n", encoding="utf-8")
+    fm, body = g.parse_frontmatter(good.read_text(encoding="utf-8"))
+    assert all(c["ok"] for c in g.vocab_checks(v, str(good), fm, body))
+
+def test_dead_intervention_detector(tmp_path):
+    g = _import("r_gate")
+    dead = tmp_path / "dead.log"; dead.write_text("loop exit\ntermination-verdict class=x\n", encoding="utf-8")
+    alive = tmp_path / "alive.log"; alive.write_text("convergence HELD by verifier (filed=0)\n", encoding="utf-8")
+    assert not g.fires_check([str(dead)], r"convergence HELD", 1)["ok"]
+    assert g.fires_check([str(dead), str(alive)], r"convergence HELD", 1)["ok"]
+
+def test_state_reports_graph_gaps(tmp_path):
+    s = _import("r_state")
+    (tmp_path / "linked.md").write_text("---\nrecord_kind: experiment\n---\n## Relations\n- tests [[H]] (x)\n", encoding="utf-8")
+    (tmp_path / "orphan.md").write_text("---\nrecord_kind: experiment\n---\n## Relations\n", encoding="utf-8")
+    assert s.graph_gaps(str(tmp_path)) == ["orphan.md"]

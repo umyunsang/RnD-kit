@@ -2,7 +2,7 @@
 name: r-specify
 description: "Research arc, phase /r.specify. Write the frozen hypothesis spec: claim, mechanism, prior-evidence IDs, frozen judgment rule, falsifier, competing explanations. Gate: GATE A falsifiable. Trigger on /r.specify, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   arc: "research"
   gate: "GATE A falsifiable"
   constitution: "I, II, VI"

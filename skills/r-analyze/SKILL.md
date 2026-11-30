@@ -2,7 +2,7 @@
 name: r-analyze
 description: "Research arc, phase /r.analyze. Cross-artifact audit: the spec frozen rule equals the brief decided, the mirror tests the hypothesis (graph gap 0), the control arm is present, no post-hoc drift. Gate: GATE D consistent. Trigger on /r.analyze, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   arc: "research"
   gate: "GATE D consistent"
   constitution: "II, III, IX"
@@ -19,7 +19,7 @@ Cross-artifact audit: the spec frozen rule equals the brief decided, the mirror 
 an analyze report (pass/fail JSON).
 
 ## Binding (how, on OpenResearch + the Obsidian wiki)
-r_gate.py plus orx exp view --check. Fix any gap before r-run.
+r_gate.py plus orx exp view --check. Add `--vocab <registry note>` so every record_kind and relation is registered (an unregistered one breaks the pipeline graph). Fix any gap before r-run.
 
 ## Rule
 A phase may not start until the previous gate passes; the gate is the rigor. Leave

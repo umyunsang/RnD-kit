@@ -2,7 +2,7 @@
 name: r-plan
 description: "Research arc, phase /r.plan. Experiment plan: tree parent, an equal-budget control arm, instrumentation, the ONE code change. Gate: none. Trigger on /r.plan, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   arc: "research"
   gate: "none"
   constitution: "IV, V, IX"

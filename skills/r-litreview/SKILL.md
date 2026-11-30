@@ -1,0 +1,31 @@
+---
+name: r-litreview
+description: "Publication arc, phase /r.litreview. Search Semantic Scholar per section, prioritize P0 (must-have) vs P1, emit references.bib and citation_map.json. Gate: GATE citation-integrity. Trigger on /r.litreview, and when the workflow reaches this phase."
+metadata:
+  version: "0.1.0"
+  arc: "publication"
+  gate: "GATE citation-integrity"
+  constitution: "VIII"
+---
+
+# /r.litreview — Search Semantic Scholar per section, prioritize P0 (must-have) vs P1, emit references.bib and citation_map.json.
+
+**Arc:** publication.  **Gate:** GATE citation-integrity.  **Constitution:** VIII.
+
+## Does
+Search Semantic Scholar per section, prioritize P0 (must-have) vs P1, emit references.bib and citation_map.json.
+
+## Produces (persistent state)
+references.bib and citation_map.json.
+
+## Binding (how, on OpenResearch + the Obsidian wiki)
+PaperOrchestra HybridLiterature E172; r_citation_f1.py is the gate (p0_recall==1.0); orx-lit-review for retrieval.
+
+## Rule
+A phase may not start until the previous gate passes; the gate is the rigor. Leave
+the wiki graph coherent (every experiment `tests` a frozen hypothesis) for the
+next session. Read `.rnd-kit/memory/research-constitution.md` and
+`.rnd-kit/memory/research-workflow.md` for the full gate definitions.
+
+## Script
+`r_citation_f1.py` (bundled, stdlib-only; the same verified gate used across the kit). Run it and read its JSON; do not narrate a pass you did not compute.

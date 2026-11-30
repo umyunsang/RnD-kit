@@ -1,0 +1,28 @@
+---
+name: r-clarify
+description: "Research arc, phase /r.clarify. De-risk: metric unambiguous, regime feasible via smoke, leakage guarded, competing explanation separable. Gate: GATE B feasible-and-clean. Trigger on /r.clarify, and when the workflow reaches this phase."
+metadata:
+  version: "0.1.0"
+  arc: "research"
+  gate: "GATE B feasible-and-clean"
+  constitution: "II, 4/7/8"
+---
+
+# /r.clarify — De-risk: metric unambiguous, regime feasible via smoke, leakage guarded, competing explanation separable.
+
+**Arc:** research.  **Gate:** GATE B feasible-and-clean.  **Constitution:** II, 4/7/8.
+
+## Does
+De-risk: metric unambiguous, regime feasible via smoke, leakage guarded, competing explanation separable.
+
+## Produces (persistent state)
+a spec update and a clarify log.
+
+## Binding (how, on OpenResearch + the Obsidian wiki)
+Note edit; run a smoke check before committing the metric.
+
+## Rule
+A phase may not start until the previous gate passes; the gate is the rigor. Leave
+the wiki graph coherent (every experiment `tests` a frozen hypothesis) for the
+next session. Read `.rnd-kit/memory/research-constitution.md` and
+`.rnd-kit/memory/research-workflow.md` for the full gate definitions.

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "scifig": {
+      "type": "http",
+      "url": "https://mcp.scifig.ai/mcp",
+      "headers": { "Authorization": "Bearer ${SCIFIG_API_KEY}" },
+      "note": "Optional. The r-figure skill falls back to the local scifig-figure skill when this is not configured. Set SCIFIG_API_KEY to enable."
+    }
+  }
+}

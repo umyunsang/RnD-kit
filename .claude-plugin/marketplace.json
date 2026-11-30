@@ -1,0 +1,11 @@
+{
+  "name": "rnd-kit-marketplace",
+  "owner": { "name": "OpenResearch" },
+  "plugins": [
+    {
+      "name": "rnd-kit",
+      "source": "./",
+      "description": "RnD-kit — spec-driven autonomous long-horizon research toolkit."
+    }
+  ]
+}

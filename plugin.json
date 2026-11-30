@@ -1,7 +1,7 @@
 {
   "manifest_version": "1.0.0",
   "name": "rnd-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Spec-driven, phase-gated autonomous R&D toolkit with a portable skills/ tree (Agent Skills spec).",
   "license": "Apache-2.0",
   "skills": "skills"

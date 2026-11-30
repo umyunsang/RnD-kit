@@ -2,7 +2,7 @@
 name: r-reflect
 description: "Research arc, phase /r.reflect. Turn a refuted, failed or inconclusive run into a STRUCTURED lesson (symptom, root cause, class, recovery route) stored in the graph, so later predict/specify condition on failures. Gate: none. Trigger on /r.reflect, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   arc: "research"
   gate: "none"
   constitution: "VI"
@@ -19,10 +19,12 @@ Turn a refuted, failed or inconclusive run into a STRUCTURED lesson (symptom, ro
 a wiki record_kind=reflection lesson note.
 
 ## Binding (how, on OpenResearch + the Obsidian wiki)
-Fill templates/reflection-lesson.md; YouRA Stateful Reflection E163. r_gate.py refuses a non-supported verdict that has no reflection.
+Fill the kit template reflection-lesson.md; YouRA Stateful Reflection E163. r_gate.py refuses a non-supported verdict that has no reflection.
 
 ## Rule
 A phase may not start until the previous gate passes; the gate is the rigor. Leave
 the wiki graph coherent (every experiment `tests` a frozen hypothesis) for the
-next session. Read `.rnd-kit/memory/research-constitution.md` and
-`.rnd-kit/memory/research-workflow.md` for the full gate definitions.
+next session. Read `research-constitution.md` and `research-workflow.md` for the full gate
+definitions: `.rnd-kit/memory/` in a project set up with `rnd init`, otherwise
+the copies bundled with the CLI (`rnd where` prints their paths). Templates live
+beside them (`.rnd-kit/templates/` or `rnd where`).

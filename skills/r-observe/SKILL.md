@@ -2,7 +2,7 @@
 name: r-observe
 description: "Research arc, phase /r.observe. Re-ground on a new session: read the wiki pipeline graph and pick the open frontier, not the chat history. Gate: none. Trigger on /r.observe, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   arc: "research"
   gate: "none"
   constitution: "Arbor E159"
@@ -24,8 +24,10 @@ scripts/r_state.py derives the status machine (READY/IN_PROGRESS/VALIDATED/FAILE
 ## Rule
 A phase may not start until the previous gate passes; the gate is the rigor. Leave
 the wiki graph coherent (every experiment `tests` a frozen hypothesis) for the
-next session. Read `.rnd-kit/memory/research-constitution.md` and
-`.rnd-kit/memory/research-workflow.md` for the full gate definitions.
+next session. Read `research-constitution.md` and `research-workflow.md` for the full gate
+definitions: `.rnd-kit/memory/` in a project set up with `rnd init`, otherwise
+the copies bundled with the CLI (`rnd where` prints their paths). Templates live
+beside them (`.rnd-kit/templates/` or `rnd where`).
 
 ## Script
 `r_state.py` (bundled, stdlib-only; the same verified gate used across the kit). Run it and read its JSON; do not narrate a pass you did not compute.

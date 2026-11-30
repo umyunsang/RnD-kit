@@ -2,7 +2,7 @@
 name: r-figure
 description: "Publication arc, phase /r.figure. Produce source-grounded editable figures (facts plus provenance), scored by SciFig-Eval. Gate: GATE SciFig-Eval. Trigger on /r.figure, and when the workflow reaches this phase."
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   arc: "publication"
   gate: "GATE SciFig-Eval"
   constitution: "VIII"
@@ -24,5 +24,7 @@ SciFig MCP at mcp.scifig.ai/mcp (see mcp.json) or the local scifig-figure skill 
 ## Rule
 A phase may not start until the previous gate passes; the gate is the rigor. Leave
 the wiki graph coherent (every experiment `tests` a frozen hypothesis) for the
-next session. Read `.rnd-kit/memory/research-constitution.md` and
-`.rnd-kit/memory/research-workflow.md` for the full gate definitions.
+next session. Read `research-constitution.md` and `research-workflow.md` for the full gate
+definitions: `.rnd-kit/memory/` in a project set up with `rnd init`, otherwise
+the copies bundled with the CLI (`rnd where` prints their paths). Templates live
+beside them (`.rnd-kit/templates/` or `rnd where`).

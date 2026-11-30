@@ -5,6 +5,7 @@
   rnd check ...        run the analyze+run gate on a node (r_gate)
   rnd citation ...     Reference-F1 citation-integrity gate (r_citation_f1)
   rnd doctor           verify every dependency is installed
+  rnd where            print the bundled constitution/workflow/templates paths
   rnd version
 """
 from __future__ import annotations
@@ -36,6 +37,14 @@ def cmd_check(a):
 
 def cmd_citation(a):
     return _run_script("r_citation_f1.py", a._extras)
+
+def cmd_where(a):
+    root = bootstrap.assets_root()
+    print(f"assets       {root}")
+    print(f"constitution {root / 'memory' / 'research-constitution.md'}")
+    print(f"workflow     {root / 'memory' / 'research-workflow.md'}")
+    print(f"templates    {root / 'templates'}")
+    return 0
 
 def cmd_doctor(a):
     ok = True
@@ -78,6 +87,7 @@ def main(argv=None):
         sp.set_defaults(func=fn)
 
     sub.add_parser("doctor", help="verify dependencies and assets").set_defaults(func=cmd_doctor)
+    sub.add_parser("where", help="print where the bundled constitution, workflow and templates live").set_defaults(func=cmd_where)
 
     args, extras = p.parse_known_args(argv)
     args._extras = extras

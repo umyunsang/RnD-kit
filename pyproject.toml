@@ -28,7 +28,7 @@ dev = ["pytest>=8.0"]
 rnd = "rnd_kit.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/openresearch/RnD-kit"
+Homepage = "https://github.com/umyunsang/RnD-kit"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rnd_kit"]

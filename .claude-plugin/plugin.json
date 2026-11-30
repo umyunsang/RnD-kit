@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Spec-driven, phase-gated autonomous R&D: hypothesis-first gates, independent verification, failure memory, and a measurable publication arc (citation Reference-F1, SciFig-Eval), on OpenResearch + an Obsidian LLM wiki.",
   "author": { "name": "OpenResearch" },
-  "homepage": "https://github.com/openresearch/RnD-kit",
+  "homepage": "https://github.com/umyunsang/RnD-kit",
   "license": "Apache-2.0",
   "keywords": ["research", "spec-driven-development", "autonomous-research", "obsidian"],
   "commands": "./commands",

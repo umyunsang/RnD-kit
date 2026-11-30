@@ -16,14 +16,14 @@ runnable scripts (see `memory/` for provenance).
 
 **A. CLI (spec-kit style, portable).** Installs `rnd` and every dependency:
 ```bash
-uv tool install git+https://github.com/openresearch/RnD-kit      # or: pipx install rnd-kit
+uv tool install git+https://github.com/umyunsang/RnD-kit      # or: pipx install rnd-kit
 rnd doctor                 # verifies deps + assets
 rnd init path/to/project   # drops /r.* commands + skills + constitution into the project
 ```
 
 **B. Claude Code plugin.**
 ```
-/plugin marketplace add openresearch/RnD-kit
+/plugin marketplace add umyunsang/RnD-kit
 /plugin install rnd-kit
 ```
 

@@ -22,9 +22,10 @@ The judgment rule, its thresholds, the metric, the statistical analysis plan (X)
 changed after such data exist. Before data, a change is a dated changelog line with its reason.
 Repairs to the *vehicle* are logged as classified patches (checklist item 9), never as criteria changes:
 - a pre-data repair (found by a smoke run on non-confirmatory data) is allowed;
-- a post-data repair keeps a run confirmatory only when a pre-specified or independently verified check
-  shows that eligibility, measurement and the verdict are unaffected; otherwise the affected runs are
-  invalid for confirmation, the original data are kept, and a new child spec is frozen before fresh data.
+- after confirmatory data exist nothing is repaired in place: the executed version and its outputs are kept;
+  a run stays confirmatory only if an independent verifier, from the sealed raw outputs and run records,
+  reproduces that inputs, arm assignment, eligibility, per-unit measurements, aggregation and verdict are
+  unaffected by the defect; otherwise it is invalid for confirmation and a new child spec is frozen before fresh data.
 A feasibility re-parameterisation after data is a new hypothesis, not a repair.
 Exploratory analyses are labelled exploratory and never yield `supported`.
 
@@ -43,7 +44,7 @@ memory of attempts, and the audit trail at once.
 Exploratory search, tuning and smoke runs use development evidence only. A result is **admitted** only
 when it holds on held-out evidence. Select the confirmatory candidate (or a fixed candidate family) on
 development evidence, seal that set, then open the held-out data once for the family; log every
-held-out access in the hypothesis note and audit it at /r.analyze and /r.verify. A child designed after
+held-out access in the question note (it spans rounds and siblings) and audit it at /r.analyze and /r.verify. A child designed after
 seeing held-out results needs fresh held-out evidence.
 
 ## VI. Negative results are results
@@ -98,8 +99,8 @@ Applied at `/r.specify` and `/r.clarify`, audited at `/r.analyze`:
    family, with every access logged; no module can read ground truth it should not.
 5. **Equal-budget control** — a baseline/control arm at the same budget as each intervention.
 6. **Log every rejection** — sandbox, parse, harness and invalid-trial failures are recorded with the run
-   ID, failure class, exit status and a sanitized diagnostic (secrets redacted; raw text kept in the run's
-   own files, linked by pointer). Never silently dropped.
+   ID, failure class, exit status and a diagnostic redacted when it is captured; output whose redaction cannot
+   be confirmed is not stored. Never silently dropped.
 7. **Three-state verifiers** — a property that cannot be evaluated returns *uncertain*, never a silent pass.
 8. **Smoke runs are not data** — smoke runs use development or synthetic inputs with confirmatory data and
    labels inaccessible; their observations never enter the estimate; a held-out split exposed during a

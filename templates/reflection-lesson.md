@@ -18,13 +18,13 @@ sources:
 next_check: "<the smoke or check that will show the recovery works>"
 lesson_class: implementation   # implementation | exploration | grounding | cognitive
 diagnosis: suspected           # confirmed | suspected | unknown
-recovery_route: refine         # refine -> /r.iterate refine (child, fixed method) | redesign -> /r.iterate branch (new hypothesis) | reset -> /r.iterate stop + /r.question
+recovery_route: refine         # refine -> /r.iterate refine (child, fixed method) | redesign -> /r.iterate branch (new hypothesis) | reset -> /r.iterate stop + /r.question | stop -> /r.iterate stop (direction closed)
 ---
 
 # D-<run id> <symptom> — <recovery route>
 
 ## 결정 내용
-- **복구 경로 = <refine | redesign | reset>.** <what changes in the child, and what does not>.
+- **복구 경로 = <refine | redesign | reset | stop>.** <what changes in the child, and what does not>.
 - The parent's verdict is NOT changed (Constitution II); a corrected metric enters only as the child's new frozen rule.
 
 ## 변경 이유 — 증상·진단·분류·증거

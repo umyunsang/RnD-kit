@@ -3,7 +3,8 @@
 # Save with wiki_put_note as wiki/지식/OpenResearch/<project>/가설/<slug>.md (expected_revision "new").
 # Who fills what: /r.specify fills everything except 예측, 실험 계획 and 판단 이력; /r.clarify may change a frozen
 # field only before any confirmatory data, as a dated changelog line; /r.plan writes 실험 계획; /r.predict writes 예측;
-# /r.verify sets verdict and appends to 판단 이력. Frozen fields never change after data exist (Constitution II).
+# /r.verify sets verdict and appends to 판단 이력. Frozen fields never change after data exist (Constitution II); /r.analyze
+# copies them verbatim into the ORX brief, and /r.verify compares the two.
 # permalink is an alias, not the file path. Delete these comment lines when saving.
 title: "<H-id> <one-line falsifiable claim>"
 type: note
@@ -43,9 +44,9 @@ validity_scope: "<model · data/window · conditions · environment the claim co
 
 ## 구별 가능한 예측과 반증 (frozen before data — the red line)
 - **1차 지표·추정 대상**: <primary metric, its exact definition and aggregation; the estimand (e.g. paired difference in success rate)>.
-- **분석 단위·분할**: <unit (task, episode, seed); development split ID/hash (tuning, smoke) vs held-out split ID/hash (opened once per candidate family, Constitution V); prior held-out access: none | <list>>.
+- **분석 단위·분할**: <unit (task, episode, seed — seeds are independent samples only when the unit is the seed); development split ID/hash (tuning, smoke) vs held-out split ID/hash (opened once per sealed candidate family, Constitution V); earlier access to this held-out split by this family (see the question note's access log): none | <list>>.
 - **통계 분석 계획 (Constitution X)**: <test (e.g. exact McNemar / paired bootstrap / Fisher), alpha, interval method, minimum effect of interest, sample size or seed count with its justification (power or interval width), stopping rule, exclusion rules, multiplicity rule when several claims are tested>.
-- **판정 규칙**: support when <…>; refute when <… (for a null: the interval excludes the claimed effect)>; gray band when <…>; invalid run when <manipulation check fails / harness error>.
+- **판정 규칙**: support when <…>; refute when <… (for a null: the interval excludes the minimum effect of interest)>; gray band when <…>; inconclusive otherwise; invalid run (no verdict) when <manipulation check fails / harness error / deviation from the manifest / held-out reuse>. The branches must not overlap.
 - **조작 점검 (manipulation check)**: <the signature that proves the intervention acted, and the positive/negative fixtures>.
 - **동일 예산 대조 (Constitution IX)**: <the control arm and the shared budget unit; how retries count>.
 - **재현 조건 (Constitution XI)**: <code commit, lockfile, data version/hash, model snapshot + decoding, seed list per arm, hardware>.
@@ -62,8 +63,8 @@ validity_scope: "<model · data/window · conditions · environment the claim co
 - 실행 가치: <run | prune | refine, with reason>.
 
 ## 판단 이력 (append-only)
-- <YYYY-MM-DD>: freeze anchor = revision <sha256 from wiki_read> (/r.analyze).
-- <YYYY-MM-DD>: <verdict> · [[<result note>]] · runs <ids> · <effect, interval> · verifier <model> · patches <classified, if any>.
+- <YYYY-MM-DD>: <verdict | invalid run> · [[<result note>]] · runs <ids> · <effect, interval> · verifier <model> · patches/deviations <classified, if any>.
+- <YYYY-MM-DD>: 결정(/r.iterate): <refine | descend | branch | stop> → [[<decision or reflection note>]].
 
 ## 다음 확인
 - <the next check / child hypothesis>.

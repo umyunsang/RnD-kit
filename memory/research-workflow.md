@@ -40,10 +40,11 @@ constitution phase: the constitution is this kit's `research-constitution.md`. S
   /r.analyze ──► pre-launch audit: spec rule == brief, graph gap 0, control, manifest, held-out sealed  [GATE D consistent]
        │
        ▼
-  /r.run ──────► smoke (not data, fixtures) → classified patches → gated run                   [GATE E harness-healthy]
+  /r.run ──────► smoke (not data, ± fixtures) → pre-data patches → re-smoke [GATE E harness-healthy] → gated run
        │
        ▼
-  /r.verify ───► independent verdict vs the FROZEN rule; result note; ledger rows
+  /r.verify ───► validity check, then independent verdict vs the FROZEN rule; result note; ledger rows
+       │         (no eligible verifier → verdict stays pending; backprop and iterate wait)
        │
        ├── refuted / inconclusive / gray_band / invalid ──► /r.reflect ─► structured failure lesson (decision note)
        ▼                                                        │
@@ -68,13 +69,13 @@ dependent gates after any material change.
 | /r.clarify | Feasibility, base rate, leakage on non-confirmatory data | 명확화 기록 in the spec | project scripts | II, V |
 | /r.plan | Parent, ONE change, equal-budget control, instrumentation, manifest | 실험 계획 (draft brief) | `orx skill orx-experiment-tree` | IV, V, IX, XI |
 | /r.predict | Forecast + gain; prune | 예측 section; pruned arms recorded | wiki (past lessons) | VII |
-| /r.tasks | Create one node per arm, implement, test, register brief, tests-edge | ORX node, code, brief | `orx create-experiment`, `orx exp desc`, `orx skill orx-create`, `orx skill orx-git` | II, III |
-| /r.analyze | Pre-launch audit | `rnd check` JSON, freeze anchor | `rnd check --hyp --mirror --vocab` | II, III, IX |
-| /r.run | Smoke with fixtures, patches, gated run | ORX run + raw bundle | `rnd check --fires`, `orx exp run`, `orx exp wait`, `orx skill orx-compute`, `orx skill orx-experiment-runs` | checklist 6, 8, 9 |
-| /r.verify | Independent verdict vs frozen rule | result note, verdict, node `## 결과`, ledger rows | ORX delegation (`orx skill orx-agent-delegation`), `orx skill orx-results`, `rnd check --orx-exp`, `rnd ledger append` | VI, VIII |
+| /r.tasks | Create one node per intervention arm (the control is its parent/baseline node), implement, test, register brief, tests-edge once the mirror exists | ORX node, code, brief | `orx create-experiment`, `orx exp desc`, `orx skill orx-create`, `orx skill orx-git` | II, III |
+| /r.analyze | Pre-launch audit; frozen snapshot copied into the brief | `rnd check` JSON, frozen snapshot | `rnd check --hyp <note> --mirror <mirror> --vocab <registry>` | II, III, IX |
+| /r.run | Smoke with fixtures, pre-data patches, GATE E, gated run | ORX run + raw bundle | `rnd check --hyp <note> --mirror <mirror> --log <log> --fires <regex>`, `orx exp run`, `orx exp wait`, `orx skill orx-compute`, `orx skill orx-experiment-runs` | checklist 6, 8, 9 |
+| /r.verify | Validity, then independent verdict vs frozen rule (or invalid run) | node `## 결과`, result note, verdict, ledger rows | ORX delegation (`orx skill orx-agent-delegation`), `orx skill orx-results`, `rnd ledger append` | VI, VIII |
 | /r.reflect | Structured failure lesson | `record_kind: decision` note | template `reflection-lesson.md` | VI |
 | /r.backprop | One insight upward; belief + exploration state | question/parent notes; proposals for global changes | wiki, `orx exp desc` | VI |
-| /r.iterate | refine / descend / branch / stop | next phase or stop decision | `orx exp archive` | IV |
+| /r.iterate | refine / descend / branch / stop | 판단 이력 decision line, node next move, stop decision | `rnd check --hyp <note> --mirror <mirror> --orx-exp <id>`, `orx exp archive` | IV |
 
 Wiki writes in every phase go through the `obsidian_wiki` MCP (`wiki_put_note`, revision-checked) under
 `wiki/지식/OpenResearch/<project>/`, with typed `## Relations` lines using relations registered in

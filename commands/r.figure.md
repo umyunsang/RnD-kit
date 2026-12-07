@@ -1,6 +1,5 @@
 ---
-description: "Publication arc, phase /r.figure. Produce source-grounded editable figures (facts plus provenance), scored by SciFig-Eval. Gate: GATE SciFig-Eval. Trigger on /r.figure, and when the workflow reaches this phase."
+description: "Make the paper's figures from raw run outputs with deterministic scripts and editable sources, each with a provenance record and a rendered visual check. RnD-kit publication-arc phase /r.figure (gate: GATE figure-provenance)."
 ---
 
-Invoke the `r-figure` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-figure` skill and follow it for this phase. Honor its gate before advancing.

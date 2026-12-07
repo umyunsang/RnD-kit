@@ -13,7 +13,7 @@ DEFAULT = {
     "citation": {"scheme": "arxiv"},
     "execution": {"adapter": "orx"},
     "vocab": {"path": ""},
-    "reference": {"adapter": "none", "register_cmd": "", "id_pattern": r"^[\w./:-]+$"},
+    "reference": {"adapter": "none", "register_cmd": "", "register_argv": [], "project": "", "id_pattern": r"^[\w./:-]+$"},
 }
 
 def load(path="rnd.toml"):

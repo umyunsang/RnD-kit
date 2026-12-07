@@ -1,6 +1,5 @@
 ---
-description: "Research arc, phase /r.predict. Forecast the outcome and the expected epistemic gain; prune low-gain or confounded arms before spending a run. Gate: GATE C worth-running. Trigger on /r.predict, and when the workflow reaches this phase."
+description: "Forecast each planned arm's outcome and expected epistemic gain before spending a run, and prune or refine arms that are confounded or cannot move a belief. RnD-kit research-arc phase /r.predict (gate: GATE C worth-running)."
 ---
 
-Invoke the `r-predict` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-predict` skill and follow it for this phase. Honor its gate before advancing.

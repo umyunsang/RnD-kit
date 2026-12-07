@@ -19,6 +19,6 @@ def vocab_errors(kind, relation_names, registered_kinds, registered_relations):
     return {"kind_ok": kind in registered_kinds, "unregistered_relations": bad_rel}
 
 def reflection_required(verdict, body, markers=("/r.iterate", "결정", "decision")):
-    if (verdict or "").lower() not in ("refuted", "inconclusive", "gray-band"):
+    if (verdict or "").lower().replace("_", "-") not in ("refuted", "inconclusive", "gray-band"):
         return True
     return any(m in body for m in markers) and any(w in body for w in ("refine", "stop", "branch", "reset", "redesign", "/r.iterate"))

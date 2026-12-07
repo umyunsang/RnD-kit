@@ -1,6 +1,5 @@
 ---
-description: "Publication arc, phase /r.refine. Content reflection and refinement pass, on a SEPARATE model from the writer. Gate: none. Trigger on /r.refine, and when the workflow reaches this phase."
+description: "Refine a draft through a model different from the writer (claims vs evidence, overclaiming, missing limitations), then run the pre-review integrity check on the exact revision. RnD-kit publication-arc phase /r.refine (gate: GATE integrity-2.5)."
 ---
 
-Invoke the `r-refine` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-refine` skill and follow it for this phase. Honor its gate before advancing.

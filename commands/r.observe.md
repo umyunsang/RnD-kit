@@ -1,6 +1,5 @@
 ---
-description: "Research arc, phase /r.observe. Re-ground on a new session: read the wiki pipeline graph and pick the open frontier, not the chat history. Gate: none. Trigger on /r.observe, and when the workflow reaches this phase."
+description: "Re-ground a research session from the wiki graph, not the chat history: list open, running, validated and failed hypotheses, experiments without a tested hypothesis, and the next frontier. RnD-kit research-arc phase /r.observe (gate: none)."
 ---
 
-Invoke the `r-observe` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-observe` skill and follow it for this phase. Honor its gate before advancing.

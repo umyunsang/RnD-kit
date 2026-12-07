@@ -182,7 +182,7 @@ def gate(hyp_path, mirror_path, bundle_dir, vocab_path=None, logs=None, fires=No
                    "detail": f"{len(metrics)} trial metrics json", "ok": len(metrics) > 0})
     # --- reflection-on-fail (YouRA _check_phase4_reflection_outcome_when_gate_failed) ---
     verdict = (h_fm.get("verdict") or "").lower()
-    if verdict in ("refuted", "inconclusive", "gray-band"):
+    if verdict.replace("_", "-") in ("refuted", "inconclusive", "gray-band"):
         has_reflection = ("/r.iterate" in h_body) or ("결정(/r.iterate)" in h_body) or ("결정" in h_body and ("refine" in h_body or "stop" in h_body or "branch" in h_body))
         checks.append({"file": os.path.basename(hyp_path), "field": "reflection_outcome",
                        "detail": f"verdict={verdict!r} requires a /r.iterate decision in 판단 이력",

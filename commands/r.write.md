@@ -1,6 +1,5 @@
 ---
-description: "Publication arc, phase /r.write. Write sections grounded in the citation_map and the figure info. Gate: none. Trigger on /r.write, and when the workflow reaches this phase."
+description: "Write the paper's sections from the outline, citation map and figures, with every number traced to its evidence and uncertainty reported. RnD-kit publication-arc phase /r.write (gate: none)."
 ---
 
-Invoke the `r-write` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-write` skill and follow it for this phase. Honor its gate before advancing.

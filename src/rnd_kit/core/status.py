@@ -18,6 +18,8 @@ def verdict_to_status(verdict, ran, prereqs, validated=frozenset()):
         return "VALIDATED"
     if v == "refuted":
         return "FAILED"
+    if v == "pruned":
+        return "COMPLETED"   # pruned at /r.predict: closed without a run
     if ran:
         return "IN_PROGRESS"
     return "READY" if all(p in validated for p in prereqs) else "NOT_STARTED"

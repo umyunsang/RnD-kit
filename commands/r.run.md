@@ -1,6 +1,5 @@
 ---
-description: "Research arc, phase /r.run. Smoke run (not data) then fix defects as classified patches, then launch the gated run. Gate: GATE E harness-healthy. Trigger on /r.run, and when the workflow reaches this phase."
+description: "Launch an experiment safely: smoke on non-confirmatory data with positive and negative fixtures, fix defects as classified patches, then launch the gated run and keep every run record. RnD-kit research-arc phase /r.run (gate: GATE E harness-healthy)."
 ---
 
-Invoke the `r-run` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-run` skill and follow it for this phase. Honor its gate before advancing.

@@ -1,6 +1,5 @@
 ---
-description: "Research arc, phase /r.analyze. Cross-artifact audit: the spec frozen rule equals the brief decided, the mirror tests the hypothesis (graph gap 0), the control arm is present, no post-hoc drift. Gate: GATE D consistent. Trigger on /r.analyze, and when the workflow reaches this phase."
+description: "Audit an experiment before launch: frozen rule in the spec equals the registered brief, the mirror tests the hypothesis, the control arm and budget match, the manifest is complete and the held-out data are sealed. RnD-kit research-arc phase /r.analyze (gate: GATE D consistent)."
 ---
 
-Invoke the `r-analyze` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-analyze` skill and follow it for this phase. Honor its gate before advancing.

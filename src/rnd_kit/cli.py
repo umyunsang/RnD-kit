@@ -23,7 +23,7 @@ def cmd_init(a):
     print(f"RnD-kit initialized in {rep['target']}")
     for k, v in rep["copied"].items():
         print(f"  {k:10s} {v} files")
-    print("\nEdit .rnd-kit/rnd.toml (the adapter boundary), then run /r.constitution, /r.observe.")
+    print("\nEdit .rnd-kit/rnd.toml (the adapter boundary), read the constitution (rnd where), then run /r.observe.")
     return 0
 
 def cmd_observe(a):
@@ -54,7 +54,7 @@ def cmd_citation(a):
 
 def cmd_register(a):
     cfg = config.load(a.config); ref = config.reference_adapter(cfg)
-    res = ref.register(a.ids, cfg.get("citation", {}).get("id_pattern"))
+    res = ref.register(a.ids, cfg.get("citation", {}).get("id_pattern"), project=a.project)
     print(json.dumps(res, ensure_ascii=False, indent=2))
     return 0 if res.get("ok", res.get("adapter") == "none") else 2
 
@@ -100,7 +100,9 @@ def main(argv=None):
     pc = sub.add_parser("citation")
     pc.add_argument("--hyp-id", required=True); pc.add_argument("--ledger"); pc.add_argument("--note"); pc.add_argument("--gold", required=True)
     pc.set_defaults(func=cmd_citation)
-    pr = sub.add_parser("register"); pr.add_argument("--ids", nargs="+", required=True); pr.set_defaults(func=cmd_register)
+    pr = sub.add_parser("register"); pr.add_argument("--ids", nargs="+", required=True)
+    pr.add_argument("--project", default=None, help="project folder for the registrar (overrides [reference].project)")
+    pr.set_defaults(func=cmd_register)
     for name, fn in (("check", cmd_check), ("ledger", cmd_ledger)):
         sp = sub.add_parser(name); sp.set_defaults(func=fn)
     sub.add_parser("where").set_defaults(func=cmd_where)

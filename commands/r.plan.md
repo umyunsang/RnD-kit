@@ -1,6 +1,5 @@
 ---
-description: "Research arc, phase /r.plan. Experiment plan: tree parent, an equal-budget control arm, instrumentation, the ONE code change. Gate: none. Trigger on /r.plan, and when the workflow reaches this phase."
+description: "Design an experiment for a frozen hypothesis: tree parent, the one change, an equal-budget control arm, instrumentation, budget and the reproducibility manifest, written as a draft brief without creating a node. RnD-kit research-arc phase /r.plan (gate: none)."
 ---
 
-Invoke the `r-plan` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-plan` skill and follow it for this phase. Honor its gate before advancing.

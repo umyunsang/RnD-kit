@@ -1,6 +1,5 @@
 ---
-description: "Research arc, phase /r.tasks. Break into tasks: create the node, implement the change, add instrumentation, write the pre-registered brief, unit tests. Gate: none. Trigger on /r.tasks, and when the workflow reaches this phase."
+description: "Turn a GATE C survivor into work: create exactly one ORX experiment node, implement the one change with instrumentation and tests, and register the frozen brief. RnD-kit research-arc phase /r.tasks (gate: none)."
 ---
 
-Invoke the `r-tasks` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-tasks` skill and follow it for this phase. Honor its gate before advancing.

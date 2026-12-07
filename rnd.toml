@@ -17,9 +17,15 @@ adapter = "orx"               # the experiment tree / run engine
 path = ""                     # the vocabulary registry note (record_kinds + relations)
 
 [reference]
-# Register cited evidence into a reference manager so a citation becomes a durable
-# node, not a dangling link. "command" runs an idempotent registrar ({ids} is
-# substituted); "none" disables it. SmartX points this at the Zotero lit_capture
-# pipeline (arXiv ids). A LaTeX project would point register_cmd at a BibTeX writer.
+# Register cited evidence into a reference manager so a citation becomes a durable node, not a dangling
+# link. "command" runs an idempotent registrar; "none" disables it. Prefer register_argv (no shell):
+# "{ids}" expands to one argument per validated id, "{ids_json}" to a JSON array, "{project}" to the
+# project folder given by `rnd register --project <p>` or `project` below.
 adapter = "none"              # none | command
-register_cmd = ""             # e.g. cd <scripts> && python3 lit_capture.py --ids {ids} --apply
+project = ""                  # default project folder, e.g. "SmartX"
+register_argv = []
+# A100 (Zotero via lit_capture; dry-run without --apply):
+#   register_argv = ["python3", "/root/.local/share/openresearch/files/smartx/scripts/lit_capture.py",
+#                    "--ids", "{ids}", "--project", "{project}", "--apply"]
+# ASUS desktop (Zotero MCP from the shell):
+#   register_argv = ["/home/yunsang/.local/bin/orx-brain", "zotero_capture", "{\"ids\": {ids_json}, \"project\": \"{project}\"}"]

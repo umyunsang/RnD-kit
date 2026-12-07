@@ -1,6 +1,5 @@
 ---
-description: "Research arc, phase /r.specify. Write the frozen hypothesis spec: claim, mechanism, prior-evidence IDs, frozen judgment rule, falsifier, competing explanations. Gate: GATE A falsifiable. Trigger on /r.specify, and when the workflow reaches this phase."
+description: "Write the frozen hypothesis spec before any experiment: claim, mechanism, prior evidence, competing explanation, primary metric, statistical analysis plan, judgment rule, falsifier and gray band. RnD-kit research-arc phase /r.specify (gate: GATE A falsifiable)."
 ---
 
-Invoke the `r-specify` skill and follow it for this phase. Honor its gate before
-advancing. Keep the Obsidian wiki graph coherent and every claim evidence-linked.
+Invoke the `r-specify` skill and follow it for this phase. Honor its gate before advancing.
